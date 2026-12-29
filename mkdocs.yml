@@ -8,6 +8,7 @@ copyright: MIT License · © 2026 Spilios Dimakopoulos
 
 theme:
   name: material
+  custom_dir: overrides
   language: el
   palette:
     - media: "(prefers-color-scheme: light)"
@@ -42,6 +43,13 @@ nav:
   - Συχνές ερωτήσεις: faq.md
   - English: en.md
   - Demo στον browser: https://spiliosdimakopoulos.github.io/greekbook/demo/
+
+hooks:
+  - scripts/page_lang.py
+
+extra:
+  # content value of the Google Search Console verification meta tag; empty = no tag
+  google_site_verification: ""
 
 markdown_extensions:
   - admonition

@@ -1,3 +1,8 @@
+---
+title: "Εγκατάσταση με Python (pip install greekbook)"
+description: "Εγκατάσταση του greekbook με pip σε Windows, macOS ή Linux και το πρώτο σου ελληνικό βιβλίο ή πτυχιακή από Markdown, χωρίς LaTeX."
+---
+
 # Ξεκίνημα με Python
 
 !!! tip "Δεν προγραμματίζεις;"

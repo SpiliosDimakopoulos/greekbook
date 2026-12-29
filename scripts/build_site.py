@@ -11,6 +11,7 @@
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
 import shutil
 import subprocess
@@ -60,6 +61,17 @@ def build_demo(out: Path) -> None:
     (assets / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
 
 
+def add_demo_to_sitemap(out: Path) -> None:
+    """MkDocs lists only its own pages, so add the demo to its sitemap."""
+    sitemap = out / "sitemap.xml"
+    config = (ROOT / "mkdocs.yml").read_text(encoding="utf-8")
+    site_url = next(line.split()[1] for line in config.splitlines() if line.startswith("site_url:"))
+    entry = f"    <url>\n         <loc>{site_url}demo/</loc>\n    </url>\n</urlset>"
+    data = sitemap.read_text(encoding="utf-8").replace("</urlset>", entry).encode("utf-8")
+    sitemap.write_bytes(data)
+    (out / "sitemap.xml.gz").write_bytes(gzip.compress(data, mtime=0))
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", default=str(ROOT / "_site"))
@@ -77,6 +89,8 @@ def main() -> int:
             check=True,
         )
     build_demo(out)
+    if not args.no_docs:
+        add_demo_to_sitemap(out)
     print(f"site: {out}")
     return 0
 

@@ -1,3 +1,9 @@
+---
+title: "Typeset Greek theses and books from Markdown"
+description: "greekbook turns Markdown into properly typeset Greek books and theses (PDF, PDF/A, EPUB) with Typst, without LaTeX."
+lang: en
+---
+
 # English
 
 greekbook turns Markdown into properly typeset Greek books and theses (PDF, PDF/A, EPUB)
