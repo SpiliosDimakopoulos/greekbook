@@ -49,7 +49,7 @@ hooks:
 
 extra:
   # content value of the Google Search Console verification meta tag; empty = no tag
-  google_site_verification: ""
+  google_site_verification: "1amlW9HrYxXclEcC7tLIhg3wyt9AxOZly6Nv7GYUbkQ"
 
 markdown_extensions:
   - admonition
